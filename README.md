@@ -89,6 +89,11 @@ CUDA/CUTLASS-level change, not a tiling parameter.
 
 ## Methodology notes (what caught what)
 
+- **One script was removed rather than kept.** The first performance harness (`bench_kernel.py`,
+  since deleted) timed `F.linear` on already-dequantized weights while charging the byte count of the
+  entire dequant+GEMM path, and duly reported **145.9% of the measured bandwidth**. It is superseded
+  by `final_table.py`, where the dequantization sits inside the timed region. A benchmark that
+  publishes an impossible number once should not be left in the tree as an example.
 - **The correctness gate caught a real bug before any timing.** In the v3 path, `N` was inferred from
   the wrong axis for a `[K//8, N]` packing, so the kernel produced a `(M, K//8)` output instead of
   `(M, N)`. The gate refused to benchmark it; the fix came with an explicit shape assertion.
