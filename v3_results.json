@@ -1,0 +1,183 @@
+{
+  "copy_gbps": 409.4,
+  "rounds": 3,
+  "rows": [
+    {
+      "m": 1,
+      "roofline_us": 21.8,
+      "paths": {
+        "v1 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.0949,
+          "gbps": 94.1,
+          "pct_of_measured_bw": 23.0,
+          "x_vs_fp16": 0.89
+        },
+        "v3 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.1084,
+          "gbps": 82.4,
+          "pct_of_measured_bw": 20.1,
+          "x_vs_fp16": 0.78
+        },
+        "v3 BM16 BN64 BK128 w4 s2": {
+          "ms": 0.1067,
+          "gbps": 83.7,
+          "pct_of_measured_bw": 20.4,
+          "x_vs_fp16": 0.8
+        },
+        "v3 BM16 BN32 BK128 w4 s3": {
+          "ms": 0.1054,
+          "gbps": 84.7,
+          "pct_of_measured_bw": 20.7,
+          "x_vs_fp16": 0.81
+        },
+        "v3 BM16 BN64 BK256 w4 s3": {
+          "ms": 0.1102,
+          "gbps": 81.0,
+          "pct_of_measured_bw": 19.8,
+          "x_vs_fp16": 0.77
+        },
+        "v3 BM32 BN64 BK128 w4 s3": {
+          "ms": 0.1175,
+          "gbps": 76.0,
+          "pct_of_measured_bw": 18.6,
+          "x_vs_fp16": 0.72
+        },
+        "fp16_cublas_unquantized": {
+          "ms": 0.0849,
+          "gbps": 395.4,
+          "pct_of_measured_bw": 96.6
+        },
+        "naive_dequant_then_cublas": {
+          "ms": 2.2682,
+          "gbps": 22.4,
+          "pct_of_measured_bw": 5.5
+        }
+      },
+      "best": {
+        "config": "v1 BM16 BN64 BK128 w4 s3",
+        "ms": 0.0949,
+        "gbps": 94.1,
+        "pct_of_measured_bw": 23.0,
+        "x_vs_fp16": 0.89
+      }
+    },
+    {
+      "m": 16,
+      "roofline_us": 22.4,
+      "paths": {
+        "v1 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.1,
+          "gbps": 91.8,
+          "pct_of_measured_bw": 22.4,
+          "x_vs_fp16": 0.91
+        },
+        "v3 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.1189,
+          "gbps": 77.2,
+          "pct_of_measured_bw": 18.8,
+          "x_vs_fp16": 0.77
+        },
+        "v3 BM16 BN64 BK128 w4 s2": {
+          "ms": 0.1141,
+          "gbps": 80.4,
+          "pct_of_measured_bw": 19.6,
+          "x_vs_fp16": 0.8
+        },
+        "v3 BM16 BN32 BK128 w4 s3": {
+          "ms": 0.1143,
+          "gbps": 80.3,
+          "pct_of_measured_bw": 19.6,
+          "x_vs_fp16": 0.8
+        },
+        "v3 BM16 BN64 BK256 w4 s3": {
+          "ms": 0.1079,
+          "gbps": 85.0,
+          "pct_of_measured_bw": 20.8,
+          "x_vs_fp16": 0.85
+        },
+        "v3 BM32 BN64 BK128 w4 s3": {
+          "ms": 0.1067,
+          "gbps": 86.0,
+          "pct_of_measured_bw": 21.0,
+          "x_vs_fp16": 0.86
+        },
+        "fp16_cublas_unquantized": {
+          "ms": 0.0915,
+          "gbps": 366.9,
+          "pct_of_measured_bw": 89.6
+        },
+        "naive_dequant_then_cublas": {
+          "ms": 2.275,
+          "gbps": 22.4,
+          "pct_of_measured_bw": 5.5
+        }
+      },
+      "best": {
+        "config": "v1 BM16 BN64 BK128 w4 s3",
+        "ms": 0.1,
+        "gbps": 91.8,
+        "pct_of_measured_bw": 22.4,
+        "x_vs_fp16": 0.91
+      }
+    },
+    {
+      "m": 128,
+      "roofline_us": 26.9,
+      "paths": {
+        "v1 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.6701,
+          "gbps": 16.4,
+          "pct_of_measured_bw": 4.0,
+          "x_vs_fp16": 0.22
+        },
+        "v3 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.2971,
+          "gbps": 37.1,
+          "pct_of_measured_bw": 9.1,
+          "x_vs_fp16": 0.5
+        },
+        "v3 BM16 BN64 BK128 w4 s2": {
+          "ms": 0.2976,
+          "gbps": 37.0,
+          "pct_of_measured_bw": 9.0,
+          "x_vs_fp16": 0.5
+        },
+        "v3 BM16 BN32 BK128 w4 s3": {
+          "ms": 0.3945,
+          "gbps": 27.9,
+          "pct_of_measured_bw": 6.8,
+          "x_vs_fp16": 0.38
+        },
+        "v3 BM16 BN64 BK256 w4 s3": {
+          "ms": 0.4912,
+          "gbps": 22.4,
+          "pct_of_measured_bw": 5.5,
+          "x_vs_fp16": 0.3
+        },
+        "v3 BM32 BN64 BK128 w4 s3": {
+          "ms": 0.2273,
+          "gbps": 48.4,
+          "pct_of_measured_bw": 11.8,
+          "x_vs_fp16": 0.65
+        },
+        "fp16_cublas_unquantized": {
+          "ms": 0.1485,
+          "gbps": 226.0,
+          "pct_of_measured_bw": 55.2
+        },
+        "naive_dequant_then_cublas": {
+          "ms": 2.3309,
+          "gbps": 21.8,
+          "pct_of_measured_bw": 5.3
+        }
+      },
+      "best": {
+        "config": "v3 BM32 BN64 BK128 w4 s3",
+        "ms": 0.2273,
+        "gbps": 48.4,
+        "pct_of_measured_bw": 11.8,
+        "x_vs_fp16": 0.65
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "copy_gbps": 409.7,
+  "rows": [
+    {
+      "m": 1,
+      "roofline_us_kernel": 21.8,
+      "paths": {
+        "fp16_cublas_unquantized": {
+          "ms": 0.0846,
+          "gbps": 396.5,
+          "pct_of_measured_bw": 96.8
+        },
+        "naive_dequant_then_cublas": {
+          "ms": 2.2764,
+          "gbps": 22.3,
+          "pct_of_measured_bw": 5.5
+        },
+        "torch_compile_dequant_linear": {
+          "ms": 0.2678,
+          "gbps": 189.9,
+          "pct_of_measured_bw": null
+        },
+        "bnb_nf4_gemv_4bit": {
+          "ms": 0.1635,
+          "gbps": 51.3,
+          "pct_of_measured_bw": null
+        },
+        "v1 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.098,
+          "gbps": 91.1,
+          "pct_of_measured_bw": 22.2,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.86
+        },
+        "v2 BM16 BN32 BK128 w4 s3": {
+          "ms": 0.1149,
+          "gbps": 77.7,
+          "pct_of_measured_bw": 19.0,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.74
+        },
+        "v2 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.1302,
+          "gbps": 68.6,
+          "pct_of_measured_bw": 16.7,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.65
+        },
+        "v2 BM16 BN64 BK128 w4 s4": {
+          "ms": 0.1251,
+          "gbps": 71.4,
+          "pct_of_measured_bw": 17.4,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.68
+        },
+        "v2 BM16 BN64 BK128 w8 s3": {
+          "ms": 0.1364,
+          "gbps": 65.5,
+          "pct_of_measured_bw": 16.0,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.62
+        },
+        "v2 BM16 BN64 BK256 w4 s3": {
+          "ms": 0.1261,
+          "gbps": 70.8,
+          "pct_of_measured_bw": 17.3,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.67
+        },
+        "v2 BM16 BN128 BK128 w8 s3": {
+          "ms": 0.445,
+          "gbps": 20.1,
+          "pct_of_measured_bw": 4.9,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.19
+        }
+      },
+      "best": {
+        "config": "v1 BM16 BN64 BK128 w4 s3",
+        "ms": 0.098,
+        "gbps": 91.1,
+        "pct_of_measured_bw": 22.2,
+        "rel_err": 0.0,
+        "x_vs_fp16": 0.86
+      }
+    },
+    {
+      "m": 16,
+      "roofline_us_kernel": 22.4,
+      "paths": {
+        "fp16_cublas_unquantized": {
+          "ms": 0.0948,
+          "gbps": 354.1,
+          "pct_of_measured_bw": 86.4
+        },
+        "naive_dequant_then_cublas": {
+          "ms": 2.2806,
+          "gbps": 22.3,
+          "pct_of_measured_bw": 5.4
+        },
+        "torch_compile_dequant_linear": {
+          "ms": 0.2199,
+          "gbps": 231.2,
+          "pct_of_measured_bw": null
+        },
+        "bnb_nf4_gemv_4bit": {
+          "ms": 0.0995,
+          "gbps": 84.3,
+          "pct_of_measured_bw": null
+        },
+        "v1 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.098,
+          "gbps": 93.7,
+          "pct_of_measured_bw": 22.9,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.97
+        },
+        "v2 BM16 BN32 BK128 w4 s3": {
+          "ms": 0.1175,
+          "gbps": 78.1,
+          "pct_of_measured_bw": 19.1,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.81
+        },
+        "v2 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.1245,
+          "gbps": 73.7,
+          "pct_of_measured_bw": 18.0,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.76
+        },
+        "v2 BM16 BN64 BK128 w4 s4": {
+          "ms": 0.1422,
+          "gbps": 64.5,
+          "pct_of_measured_bw": 15.7,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.67
+        },
+        "v2 BM16 BN64 BK128 w8 s3": {
+          "ms": 0.138,
+          "gbps": 66.5,
+          "pct_of_measured_bw": 16.2,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.69
+        },
+        "v2 BM16 BN64 BK256 w4 s3": {
+          "ms": 0.1262,
+          "gbps": 72.7,
+          "pct_of_measured_bw": 17.7,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.75
+        },
+        "v2 BM16 BN128 BK128 w8 s3": {
+          "ms": 0.4468,
+          "gbps": 20.5,
+          "pct_of_measured_bw": 5.0,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.21
+        }
+      },
+      "best": {
+        "config": "v1 BM16 BN64 BK128 w4 s3",
+        "ms": 0.098,
+        "gbps": 93.7,
+        "pct_of_measured_bw": 22.9,
+        "rel_err": 0.0,
+        "x_vs_fp16": 0.97
+      }
+    },
+    {
+      "m": 128,
+      "roofline_us_kernel": 26.9,
+      "paths": {
+        "fp16_cublas_unquantized": {
+          "ms": 0.1601,
+          "gbps": 209.5,
+          "pct_of_measured_bw": 51.1
+        },
+        "naive_dequant_then_cublas": {
+          "ms": 2.3278,
+          "gbps": 21.8,
+          "pct_of_measured_bw": 5.3
+        },
+        "torch_compile_dequant_linear": {
+          "ms": 0.2722,
+          "gbps": 186.8,
+          "pct_of_measured_bw": null
+        },
+        "bnb_nf4_gemv_4bit": {
+          "ms": 0.1104,
+          "gbps": 76.0,
+          "pct_of_measured_bw": null
+        },
+        "v1 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.6629,
+          "gbps": 16.6,
+          "pct_of_measured_bw": 4.1,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.24
+        },
+        "v2 BM16 BN32 BK128 w4 s3": {
+          "ms": 0.6502,
+          "gbps": 16.9,
+          "pct_of_measured_bw": 4.1,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.25
+        },
+        "v2 BM16 BN64 BK128 w4 s3": {
+          "ms": 0.7121,
+          "gbps": 15.5,
+          "pct_of_measured_bw": 3.8,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.22
+        },
+        "v2 BM16 BN64 BK128 w4 s4": {
+          "ms": 0.7165,
+          "gbps": 15.4,
+          "pct_of_measured_bw": 3.8,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.22
+        },
+        "v2 BM16 BN64 BK128 w8 s3": {
+          "ms": 0.7846,
+          "gbps": 14.0,
+          "pct_of_measured_bw": 3.4,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.2
+        },
+        "v2 BM16 BN64 BK256 w4 s3": {
+          "ms": 0.7093,
+          "gbps": 15.5,
+          "pct_of_measured_bw": 3.8,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.23
+        },
+        "v2 BM16 BN128 BK128 w8 s3": {
+          "ms": 2.8842,
+          "gbps": 3.8,
+          "pct_of_measured_bw": 0.9,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.06
+        },
+        "v2 BM32 BN64 BK256 w4 s3": {
+          "ms": 0.4275,
+          "gbps": 25.8,
+          "pct_of_measured_bw": 6.3,
+          "rel_err": 0.0,
+          "x_vs_fp16": 0.37
+        },
+        "v2 BM64 BN64 BK256 w4 s3": {
+          "error": "OutOfResources: out of resource: shared memory, Required: 114688, Hardware l"
+        }
+      },
+      "best": {
+        "config": "v2 BM32 BN64 BK256 w4 s3",
+        "ms": 0.4275,
+        "gbps": 25.8,
+        "pct_of_measured_bw": 6.3,
+        "rel_err": 0.0,
+        "x_vs_fp16": 0.37
+      }
+    }
+  ]
+}
