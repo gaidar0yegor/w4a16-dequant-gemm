@@ -1,0 +1,140 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Ti",
+  "torch": "2.6.0+cu124",
+  "triton": "3.2.0",
+  "copy_gbps": 409.4,
+  "shape": [
+    4096,
+    4096
+  ],
+  "bytes": {
+    "fp16_w": 33554432,
+    "int4_packed": 8388608,
+    "naive_dequant_linear": 84410368,
+    "fused_target": 8912896
+  },
+  "roofline_us": {
+    "fp16_gemm": 82.0,
+    "fused_int4_target": 21.8,
+    "naive_dequant_linear": 206.2
+  },
+  "rows": [
+    {
+      "m": 1,
+      "paths": {
+        "dequant_then_linear": {
+          "ms": 1.9067,
+          "gbps": 44.3,
+          "pct_of_measured_bw": 10.8,
+          "x_vs_dequant_then_linear": 1.0,
+          "us_vs_fp16_gemm": 0.04
+        },
+        "torch_compile_dequant_linear": {
+          "ms": 0.2152,
+          "x_vs_dequant_then_linear": 8.86,
+          "us_vs_fp16_gemm": 0.39
+        },
+        "fp16_linear_unquantized": {
+          "ms": 0.0844,
+          "gbps": 397.3,
+          "pct_of_measured_bw": 97.0,
+          "x_vs_dequant_then_linear": 22.59,
+          "us_vs_fp16_gemm": 1.0
+        },
+        "dequant_only": {
+          "ms": 1.8116,
+          "gbps": 28.1,
+          "pct_of_measured_bw": 6.9,
+          "x_vs_dequant_then_linear": 1.05,
+          "us_vs_fp16_gemm": 0.05
+        },
+        "bnb_nf4_matmul_4bit": {
+          "ms": 0.0958,
+          "gbps": 87.6,
+          "x_vs_dequant_then_linear": 19.9,
+          "us_vs_fp16_gemm": 0.88
+        },
+        "bnb_nf4_gemv_4bit": {
+          "ms": 0.0873,
+          "gbps": 96.1,
+          "x_vs_dequant_then_linear": 21.84,
+          "us_vs_fp16_gemm": 0.97
+        }
+      }
+    },
+    {
+      "m": 16,
+      "paths": {
+        "dequant_then_linear": {
+          "ms": 1.9072,
+          "gbps": 44.3,
+          "pct_of_measured_bw": 10.8,
+          "x_vs_dequant_then_linear": 1.0,
+          "us_vs_fp16_gemm": 0.05
+        },
+        "torch_compile_dequant_linear": {
+          "ms": 0.2216,
+          "x_vs_dequant_then_linear": 8.61,
+          "us_vs_fp16_gemm": 0.41
+        },
+        "fp16_linear_unquantized": {
+          "ms": 0.0908,
+          "gbps": 369.5,
+          "pct_of_measured_bw": 90.3,
+          "x_vs_dequant_then_linear": 21.0,
+          "us_vs_fp16_gemm": 1.0
+        },
+        "dequant_only": {
+          "ms": 1.8108,
+          "gbps": 28.1,
+          "pct_of_measured_bw": 6.9,
+          "x_vs_dequant_then_linear": 1.05,
+          "us_vs_fp16_gemm": 0.05
+        },
+        "bnb_nf4_matmul_4bit": {
+          "ms": 0.2063,
+          "gbps": 40.7,
+          "x_vs_dequant_then_linear": 9.24,
+          "us_vs_fp16_gemm": 0.44
+        }
+      }
+    },
+    {
+      "m": 128,
+      "paths": {
+        "dequant_then_linear": {
+          "ms": 1.96,
+          "gbps": 43.1,
+          "pct_of_measured_bw": 10.5,
+          "x_vs_dequant_then_linear": 1.0,
+          "us_vs_fp16_gemm": 0.07
+        },
+        "torch_compile_dequant_linear": {
+          "ms": 0.2733,
+          "x_vs_dequant_then_linear": 7.17,
+          "us_vs_fp16_gemm": 0.53
+        },
+        "fp16_linear_unquantized": {
+          "ms": 0.1462,
+          "gbps": 229.6,
+          "pct_of_measured_bw": 56.1,
+          "x_vs_dequant_then_linear": 13.41,
+          "us_vs_fp16_gemm": 1.0
+        },
+        "dequant_only": {
+          "ms": 1.8129,
+          "gbps": 28.1,
+          "pct_of_measured_bw": 6.9,
+          "x_vs_dequant_then_linear": 1.08,
+          "us_vs_fp16_gemm": 0.08
+        },
+        "bnb_nf4_matmul_4bit": {
+          "ms": 0.2634,
+          "gbps": 31.8,
+          "x_vs_dequant_then_linear": 7.44,
+          "us_vs_fp16_gemm": 0.56
+        }
+      }
+    }
+  ]
+}
