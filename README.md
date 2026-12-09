@@ -1,8 +1,6 @@
 # w4a16-dequant-gemm
 
-A fused asymmetric-int4 (W4A16) dequant+GEMM in Triton, measured honestly. **The kernel is correct
-and it is not fast. It does not beat plain fp16 cuBLAS, and the isolation experiment below shows
-exactly why** — which is the useful part.
+A fused asymmetric-int4 (W4A16) dequant+GEMM in Triton, measured honestly — **and a diagnosis of why it loses**. The kernel is correct on 16 configurations. It does not beat plain fp16 cuBLAS (0.0946 ms vs 0.0843 ms at M=1), and the isolation experiment below shows exactly why: unpacking the nibbles costs more (131.6 µs) than the entire fp16 GEMM that moves 4× the bytes (83.8 µs). Fusion hides ~52% of the serial cost — the term it has to hide is simply too large. That is the useful result: it tells you where the next attempt has to go (Marlin-style, CUDA/CUTLASS level), instead of another tiling parameter.
 
 Two phases, both reproducible from this repo:
 
